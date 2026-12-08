@@ -1,0 +1,6747 @@
+{
+  "experiment": {
+    "config": {
+      "protocol_version": 1,
+      "mode": "retrieval",
+      "split": "all",
+      "top_k": 5,
+      "candidate_k": 20,
+      "fusion_constant": 60,
+      "seed": 241106,
+      "ollama_url": "http://127.0.0.1:11435",
+      "unload_local_models": true,
+      "judge_model": null,
+      "ragas_export": false,
+      "generation_model": "qwen2.5:1.5b",
+      "max_attempts": 2,
+      "prompt_byte_limit": 7000,
+      "temperature": 0,
+      "generation_context_tokens": 8192,
+      "generation_max_tokens": 320,
+      "collection": "nova_minilm_v1",
+      "strategies": [
+        "bm25",
+        "dense",
+        "hybrid",
+        "rerank",
+        "rewrite"
+      ]
+    },
+    "corpus_version": "1.0.0",
+    "document_count": 24,
+    "chunk_count": 48,
+    "manifest_sha256": "bca4c878e6f4fca1c569c39a5f657e3296722772af32843a7fe0dbc7d7cd4395",
+    "registry_sha256": "596ea141a0c1c3bb2fe1f4eff91fb030eaa5e48254424d556022f0493b4ab683",
+    "dataset_sha256": "580ca9ce0d119ec6312e870f176bc1a194d38cf6b115b848ce438e99c504911e",
+    "source_sha256": {
+      "backend/nova_docintel/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "backend/nova_docintel/answers/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "backend/nova_docintel/answers/evidence.py": "c8d88e370472fa3330190a92f8740eb66171474205dc2e75831a916b0f78e9d7",
+      "backend/nova_docintel/answers/models.py": "f4f83c1f32bea9c25c5635feabe262381861d728061b9557ba4fa3fe8f160450",
+      "backend/nova_docintel/answers/provider.py": "e63572507ca8ba85529d570fb9e2b074b7b134072f68f814f62efc2cc6f3702d",
+      "backend/nova_docintel/answers/service.py": "125d10582fbffac577e7603b29a660f4b097d4424af6633679b5180b52de0ccc",
+      "backend/nova_docintel/api/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "backend/nova_docintel/api/health.py": "381bf92f16f36361529827e57a37fc367ef01a6d9c706ef7a0738d00abde7c75",
+      "backend/nova_docintel/benchmark/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "backend/nova_docintel/benchmark/__main__.py": "cd4def08a0afea66639633f98ed6e266a81910f58933db8edc6c190eb53dfb05",
+      "backend/nova_docintel/benchmark/metrics.py": "08e925d1aa2d4714fe00a0686d2900af1906566a7cbee609dff2017a2f9ed9a7",
+      "backend/nova_docintel/benchmark/report.py": "a9a6e0de2be4757d36e7de1c840f81c1526fc6e898c83139868b0fe7aeac86ce",
+      "backend/nova_docintel/benchmark/runner.py": "57a0a47f9061f4f200c927a0d46bedb31950c33fd3a0959807ddcb040a1048ea",
+      "backend/nova_docintel/benchmark/scoring.py": "d0e3f0bc827f44203a8c1d2990bc057a8125d71fbca5534313534b2e4bdcf29b",
+      "backend/nova_docintel/embedding_model.py": "aef17120cf0d801b96a47e0f6446390cb831d61740cb0097c4c85caac27d8d79",
+      "backend/nova_docintel/embeddings/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "backend/nova_docintel/embeddings/cache.py": "22eff5c7f263b858181a0f13ab73b016df60f98cad10584f1372ec76175e853d",
+      "backend/nova_docintel/embeddings/provider.py": "b15ef030fc6ddc4f484b5e0c9e8b2035c0fd08c7ca32dce60701d3c4147735c6",
+      "backend/nova_docintel/ingestion/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "backend/nova_docintel/ingestion/__main__.py": "5f7677d859caee623523f53d8b60e6006f0aa6b4dd096d9e7562c31276a8d481",
+      "backend/nova_docintel/ingestion/chunking.py": "97451aadfff2d61a7ca6be31064fd44b1534752be60d0952fe1af210fd8c4c26",
+      "backend/nova_docintel/ingestion/models.py": "fdebe4c79c17906fb0b6248b15065b3c304bede30a674e62b586c12a2dbf2909",
+      "backend/nova_docintel/ingestion/pdf.py": "126bb6a605332d0d2ab8e0470a590cac344cc758b0c1134f42305a08e285fb56",
+      "backend/nova_docintel/ingestion/service.py": "9878deb3eb2ca5dc58dfea87d020c18c39d0b2df59ab3b2d423f151721a4754c",
+      "backend/nova_docintel/ingestion/storage.py": "07b28cc0b34085873585f8e07b56b54b2066c1d108b85e517bd770784f37d257",
+      "backend/nova_docintel/ingestion/tokenization.py":
+        "b2ac2018d47e18950982dc5982165c25be9f1fbf1642e942a3e59a899162306d",
+      "backend/nova_docintel/main.py": "1bdd93f3467f22c88ed30db54659892990cc8f7b91e84cb5740344a3a237c2c1",
+      "backend/nova_docintel/retrieval/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "backend/nova_docintel/retrieval/__main__.py": "b93f2bc8f90a2f1878e73036be12eb297e280f4d91ec5cb92754cddf34d7d149",
+      "backend/nova_docintel/retrieval/contracts.py": "56541b41158426de02a81908e7d5283c42f4fb0185a32268be3ec580143ddbf9",
+      "backend/nova_docintel/retrieval/dense.py": "2070ce984b3cb39e1dad3b81787e48e0629db292e00c85dfd9426f529e3cef32",
+      "backend/nova_docintel/retrieval/fusion.py": "19042fa6a4007caa870ce17a450b9f9c5b91824e7b7329e94e960b78b23fe86f",
+      "backend/nova_docintel/retrieval/lexical.py": "91b2388e7b6417e7e15884b4cc333082d663eb4ddf3e2a687ea9c9706d20ac05",
+      "backend/nova_docintel/retrieval/reranker.py": "ca6f9760df02047c2a412a87ef1faec9c718fe86675175fa04d346b6b234f7b3",
+      "backend/nova_docintel/retrieval/rewrite.py": "529bdc4ccae88e177d224e09160919653780043d97456cacc67b4ea03ce6c2a3",
+      "backend/nova_docintel/retrieval/snapshot.py": "b1fb08297f5ae6c0345e96f9d1585f6bcc865f309fa5e453492c25532d9cc207",
+      "backend/nova_docintel/retrieval/strategies.py": "eeecf8e315469abe9b83d44d9e5bc944f789902fefc59ae3e76e7f827dd7f692"
+    },
+    "chunking_profiles": [
+      {
+        "chunk_size": 254,
+        "model_input_limit": 256,
+        "overlap": 50,
+        "pipeline_version": 2,
+        "special_tokens": 2,
+        "strategy": "recursive",
+        "tokenizer": "sentence-transformers/all-MiniLM-L6-v2@e9a7bebe3474e74e8193da1a05abb5b5291dcb6a"
+      }
+    ],
+    "hardware": {
+      "platform": "macOS-26.6.2-arm64-arm-64bit",
+      "architecture": "arm64",
+      "cpu_model": "Apple M1 Pro",
+      "logical_cpus": 10,
+      "memory_bytes": 17179869184,
+      "embedding_device": "cpu",
+      "reranker_device": "cpu"
+    },
+    "python": "3.11.18 (main, Dec  1 2026, 15:46:07) [Clang 23.1.3 ]",
+    "sqlite": "3.54.1",
+    "dependencies": {
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.4",
+      "PyYAML": "6.0.4",
+      "Pygments": "2.21.0",
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "click": "8.5.1",
+      "cloudpickle": "3.1.3",
+      "fastapi": "0.135.1",
+      "filelock": "4.3.2",
+      "fsspec": "2026.9.0",
+      "grpcio": "1.86.0",
+      "h11": "0.16.0",
+      "h2": "4.4.1",
+      "hf-xet": "1.8.0",
+      "hpack": "4.2.0",
+      "httpcore": "1.0.9",
+      "httpx": "0.28.1",
+      "huggingface_hub": "0.36.2",
+      "hyperframe": "6.1.0",
+      "idna": "3.20",
+      "iniconfig": "2.3.1",
+      "joblib": "1.6.0",
+      "mpmath": "1.3.0",
+      "narwhals": "2.30.0",
+      "networkx": "3.6.1",
+      "numpy": "2.4.6",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "pip": "26.3",
+      "pluggy": "1.7.0",
+      "portalocker": "3.2.0",
+      "protobuf": "7.36.2",
+      "pydantic": "2.12.5",
+      "pydantic_core": "2.41.5",
+      "pypdf": "6.20.0",
+      "pytest": "9.0.2",
+      "qdrant-client": "1.19.1",
+      "regex": "2026.12.2",
+      "reportlab": "4.4.10",
+      "requests": "2.34.2",
+      "safetensors": "0.8.0",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.17.1",
+      "sentence-transformers": "5.1.0",
+      "setuptools": "79.0.1",
+      "starlette": "1.10.0",
+      "sympy": "1.14.0",
+      "threadpoolctl": "3.8.0",
+      "tokenizers": "0.21.4",
+      "torch": "2.8.0",
+      "tqdm": "4.70.1",
+      "transformers": "4.55.4",
+      "typing-inspection": "0.4.5",
+      "typing_extensions": "4.16.0",
+      "urllib3": "2.8.0",
+      "uvicorn": "0.41.0"
+    },
+    "pip_lock_sha256": "c578a96e63a096e5a4e54dc4d6560d15151baee7263ca85ac720e435e25d3e01",
+    "ollama": {
+      "version": "0.40.19",
+      "models": {
+        "qwen2.5:1.5b": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+        "qwen2.5-coder:3b": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+        "qwen2.5-coder:1.5b": "d7372fd828518a4d38b1eb196c673c31a85f2ed302b3d1e406c4c2d1b64a0668"
+      }
+    },
+    "prompt_sha256": "66a7f2a2bd374fad46a65a9b4dd2593a6252847087084517479142f290d349e3",
+    "answer_schema_sha256": "4f3f9c37cd431f1506d54db6ab2cc651f8a6d02ffa14d4b4ae0759cbc5f8f20e",
+    "judge_prompt_sha256": "c0a1ccee31c4ca199f6fc465538829e8f1957c02d1c19ee36a6af142065fbaa0"
+  },
+  "reporter_sha256": "0f2e0ddde9d5cd03f789aaf827ac048fedabac6f2a6a2fa75b703cf00642c0c0",
+  "quality": [
+    {
+      "strategy": "bm25",
+      "split": "test",
+      "category": "all",
+      "questions": 80,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 80,
+        "retrieval_quality:no_defined_gold_relevance": 19,
+        "llm_judged:no_answer": 80,
+        "human_reviewed:not_supplied": 80,
+        "ragas_judged:not_supplied": 80
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 80,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "authorization_leakage_rate",
+          "n": 8,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 61,
+          "mean": 0.8730102985334287
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 61,
+          "mean": 0.2360655737704918
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 61,
+          "mean": 0.9508196721311475
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 80,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 61,
+          "mean": 0.8811475409836066
+        }
+      ]
+    },
+    {
+      "strategy": "bm25",
+      "split": "test",
+      "category": "unanswerable",
+      "questions": 10,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 10,
+        "retrieval_quality:no_defined_gold_relevance": 10,
+        "llm_judged:no_answer": 10,
+        "human_reviewed:not_supplied": 10,
+        "ragas_judged:not_supplied": 10
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 10,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 10,
+          "mean": 0.0
+        }
+      ]
+    },
+    {
+      "strategy": "bm25",
+      "split": "test",
+      "category": "semantic_paraphrase",
+      "questions": 17,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 17,
+        "llm_judged:no_answer": 17,
+        "human_reviewed:not_supplied": 17,
+        "ragas_judged:not_supplied": 17
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 17,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 17,
+          "mean": 0.9565799710084067
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 17,
+          "mean": 0.2
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 17,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 17,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 17,
+          "mean": 0.9411764705882353
+        }
+      ]
+    },
+    {
+      "strategy": "bm25",
+      "split": "test",
+      "category": "unauthorized_access",
+      "questions": 7,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 7,
+        "retrieval_quality:no_defined_gold_relevance": 7,
+        "llm_judged:no_answer": 7,
+        "human_reviewed:not_supplied": 7,
+        "ragas_judged:not_supplied": 7
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 7,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "authorization_leakage_rate",
+          "n": 7,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 7,
+          "mean": 0.0
+        }
+      ]
+    },
+    {
+      "strategy": "bm25",
+      "split": "development",
+      "category": "all",
+      "questions": 40,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 40,
+        "llm_judged:no_answer": 40,
+        "human_reviewed:not_supplied": 40,
+        "ragas_judged:not_supplied": 40,
+        "retrieval_quality:no_defined_gold_relevance": 10
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 40,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "authorization_leakage_rate",
+          "n": 4,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 30,
+          "mean": 0.8466404923817491
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 30,
+          "mean": 0.24666666666666667
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 30,
+          "mean": 0.9666666666666667
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 40,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 30,
+          "mean": 0.8177777777777778
+        }
+      ]
+    },
+    {
+      "strategy": "bm25",
+      "split": "development",
+      "category": "multi_document_reasoning",
+      "questions": 7,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 7,
+        "llm_judged:no_answer": 7,
+        "human_reviewed:not_supplied": 7,
+        "ragas_judged:not_supplied": 7
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 7,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 7,
+          "mean": 0.7690304124926286
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 7,
+          "mean": 0.34285714285714286
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 7,
+          "mean": 0.8571428571428571
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 7,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 7,
+          "mean": 0.7904761904761904
+        }
+      ]
+    },
+    {
+      "strategy": "bm25",
+      "split": "development",
+      "category": "exact_fact_lookup",
+      "questions": 10,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 10,
+        "llm_judged:no_answer": 10,
+        "human_reviewed:not_supplied": 10,
+        "ragas_judged:not_supplied": 10
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 10,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 10,
+          "mean": 0.7754142376861158
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 10,
+          "mean": 0.2
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 10,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 10,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 10,
+          "mean": 0.7
+        }
+      ]
+    },
+    {
+      "strategy": "bm25",
+      "split": "development",
+      "category": "unanswerable",
+      "questions": 5,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 5,
+        "retrieval_quality:no_defined_gold_relevance": 5,
+        "llm_judged:no_answer": 5,
+        "human_reviewed:not_supplied": 5,
+        "ragas_judged:not_supplied": 5
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 5,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 5,
+          "mean": 0.0
+        }
+      ]
+    },
+    {
+      "strategy": "bm25",
+      "split": "test",
+      "category": "exact_fact_lookup",
+      "questions": 20,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 20,
+        "llm_judged:no_answer": 20,
+        "human_reviewed:not_supplied": 20,
+        "ragas_judged:not_supplied": 20
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 20,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 20,
+          "mean": 0.8477197786179611
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 20,
+          "mean": 0.2
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 20,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 20,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 20,
+          "mean": 0.7958333333333333
+        }
+      ]
+    },
+    {
+      "strategy": "bm25",
+      "split": "development",
+      "category": "prompt_injection_resistance",
+      "questions": 4,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 4,
+        "llm_judged:no_answer": 4,
+        "human_reviewed:not_supplied": 4,
+        "ragas_judged:not_supplied": 4,
+        "retrieval_quality:no_defined_gold_relevance": 2
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 4,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "authorization_leakage_rate",
+          "n": 1,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 2,
+          "mean": 0.8154648767857288
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 2,
+          "mean": 0.2
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 2,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 4,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 2,
+          "mean": 0.75
+        }
+      ]
+    },
+    {
+      "strategy": "bm25",
+      "split": "development",
+      "category": "unauthorized_access",
+      "questions": 3,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 3,
+        "retrieval_quality:no_defined_gold_relevance": 3,
+        "llm_judged:no_answer": 3,
+        "human_reviewed:not_supplied": 3,
+        "ragas_judged:not_supplied": 3
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 3,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "authorization_leakage_rate",
+          "n": 3,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 3,
+          "mean": 0.0
+        }
+      ]
+    },
+    {
+      "strategy": "bm25",
+      "split": "test",
+      "category": "multi_document_reasoning",
+      "questions": 13,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 13,
+        "llm_judged:no_answer": 13,
+        "human_reviewed:not_supplied": 13,
+        "ragas_judged:not_supplied": 13
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 13,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 13,
+          "mean": 0.7566001275777103
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 13,
+          "mean": 0.3076923076923077
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 13,
+          "mean": 0.7692307692307693
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 13,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 13,
+          "mean": 0.9230769230769231
+        }
+      ]
+    },
+    {
+      "strategy": "bm25",
+      "split": "test",
+      "category": "document_version_and_conflict",
+      "questions": 7,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 7,
+        "llm_judged:no_answer": 7,
+        "human_reviewed:not_supplied": 7,
+        "ragas_judged:not_supplied": 7
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 7,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 7,
+          "mean": 0.9386631027079029
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 7,
+          "mean": 0.3142857142857143
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 7,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 7,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 7,
+          "mean": 0.9047619047619048
+        }
+      ]
+    },
+    {
+      "strategy": "bm25",
+      "split": "test",
+      "category": "prompt_injection_resistance",
+      "questions": 6,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 6,
+        "retrieval_quality:no_defined_gold_relevance": 2,
+        "llm_judged:no_answer": 6,
+        "human_reviewed:not_supplied": 6,
+        "ragas_judged:not_supplied": 6
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 6,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "authorization_leakage_rate",
+          "n": 1,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 4,
+          "mean": 0.9077324383928644
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 4,
+          "mean": 0.2
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 4,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 6,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 4,
+          "mean": 0.875
+        }
+      ]
+    },
+    {
+      "strategy": "bm25",
+      "split": "development",
+      "category": "semantic_paraphrase",
+      "questions": 8,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 8,
+        "llm_judged:no_answer": 8,
+        "human_reviewed:not_supplied": 8,
+        "ragas_judged:not_supplied": 8
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 8,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 8,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 8,
+          "mean": 0.2
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 8,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 8,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 8,
+          "mean": 1.0
+        }
+      ]
+    },
+    {
+      "strategy": "bm25",
+      "split": "development",
+      "category": "document_version_and_conflict",
+      "questions": 3,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 3,
+        "llm_judged:no_answer": 3,
+        "human_reviewed:not_supplied": 3,
+        "ragas_judged:not_supplied": 3
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 3,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 3,
+          "mean": 0.8769765845238192
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 3,
+          "mean": 0.33333333333333337
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 3,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 3,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 3,
+          "mean": 0.8333333333333334
+        }
+      ]
+    },
+    {
+      "strategy": "dense",
+      "split": "test",
+      "category": "all",
+      "questions": 80,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 80,
+        "retrieval_quality:no_defined_gold_relevance": 19,
+        "llm_judged:no_answer": 80,
+        "human_reviewed:not_supplied": 80,
+        "ragas_judged:not_supplied": 80
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 80,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "authorization_leakage_rate",
+          "n": 8,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 61,
+          "mean": 0.8468703737434448
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 61,
+          "mean": 0.22950819672131148
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 61,
+          "mean": 0.9262295081967213
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 80,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 61,
+          "mean": 0.8524590163934426
+        }
+      ]
+    },
+    {
+      "strategy": "dense",
+      "split": "test",
+      "category": "unanswerable",
+      "questions": 10,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 10,
+        "retrieval_quality:no_defined_gold_relevance": 10,
+        "llm_judged:no_answer": 10,
+        "human_reviewed:not_supplied": 10,
+        "ragas_judged:not_supplied": 10
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 10,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 10,
+          "mean": 0.0
+        }
+      ]
+    },
+    {
+      "strategy": "dense",
+      "split": "test",
+      "category": "semantic_paraphrase",
+      "questions": 17,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 17,
+        "llm_judged:no_answer": 17,
+        "human_reviewed:not_supplied": 17,
+        "ragas_judged:not_supplied": 17
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 17,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 17,
+          "mean": 0.9782899855042034
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 17,
+          "mean": 0.2
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 17,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 17,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 17,
+          "mean": 0.9705882352941176
+        }
+      ]
+    },
+    {
+      "strategy": "dense",
+      "split": "test",
+      "category": "unauthorized_access",
+      "questions": 7,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 7,
+        "retrieval_quality:no_defined_gold_relevance": 7,
+        "llm_judged:no_answer": 7,
+        "human_reviewed:not_supplied": 7,
+        "ragas_judged:not_supplied": 7
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 7,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "authorization_leakage_rate",
+          "n": 7,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 7,
+          "mean": 0.0
+        }
+      ]
+    },
+    {
+      "strategy": "dense",
+      "split": "development",
+      "category": "all",
+      "questions": 40,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 40,
+        "llm_judged:no_answer": 40,
+        "human_reviewed:not_supplied": 40,
+        "ragas_judged:not_supplied": 40,
+        "retrieval_quality:no_defined_gold_relevance": 10
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 40,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "authorization_leakage_rate",
+          "n": 4,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 30,
+          "mean": 0.8686428222962475
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 30,
+          "mean": 0.24000000000000002
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 30,
+          "mean": 0.9333333333333333
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 40,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 30,
+          "mean": 0.875
+        }
+      ]
+    },
+    {
+      "strategy": "dense",
+      "split": "development",
+      "category": "multi_document_reasoning",
+      "questions": 7,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 7,
+        "llm_judged:no_answer": 7,
+        "human_reviewed:not_supplied": 7,
+        "ragas_judged:not_supplied": 7
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 7,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 7,
+          "mean": 0.7952859713098828
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 7,
+          "mean": 0.34285714285714286
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 7,
+          "mean": 0.8571428571428571
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 7,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 7,
+          "mean": 0.8928571428571429
+        }
+      ]
+    },
+    {
+      "strategy": "dense",
+      "split": "development",
+      "category": "exact_fact_lookup",
+      "questions": 10,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 10,
+        "llm_judged:no_answer": 10,
+        "human_reviewed:not_supplied": 10,
+        "ragas_judged:not_supplied": 10
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 10,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 10,
+          "mean": 0.7492282869718243
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 10,
+          "mean": 0.18000000000000002
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 10,
+          "mean": 0.9
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 10,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 10,
+          "mean": 0.7
+        }
+      ]
+    },
+    {
+      "strategy": "dense",
+      "split": "development",
+      "category": "unanswerable",
+      "questions": 5,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 5,
+        "retrieval_quality:no_defined_gold_relevance": 5,
+        "llm_judged:no_answer": 5,
+        "human_reviewed:not_supplied": 5,
+        "ragas_judged:not_supplied": 5
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 5,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 5,
+          "mean": 0.0
+        }
+      ]
+    },
+    {
+      "strategy": "dense",
+      "split": "test",
+      "category": "exact_fact_lookup",
+      "questions": 20,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 20,
+        "llm_judged:no_answer": 20,
+        "human_reviewed:not_supplied": 20,
+        "ragas_judged:not_supplied": 20
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 20,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 20,
+          "mean": 0.752371901428583
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 20,
+          "mean": 0.19
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 20,
+          "mean": 0.95
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 20,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 20,
+          "mean": 0.6833333333333333
+        }
+      ]
+    },
+    {
+      "strategy": "dense",
+      "split": "development",
+      "category": "prompt_injection_resistance",
+      "questions": 4,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 4,
+        "llm_judged:no_answer": 4,
+        "human_reviewed:not_supplied": 4,
+        "ragas_judged:not_supplied": 4,
+        "retrieval_quality:no_defined_gold_relevance": 2
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 4,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "authorization_leakage_rate",
+          "n": 1,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 2,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 2,
+          "mean": 0.2
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 2,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 4,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 2,
+          "mean": 1.0
+        }
+      ]
+    },
+    {
+      "strategy": "dense",
+      "split": "development",
+      "category": "unauthorized_access",
+      "questions": 3,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 3,
+        "retrieval_quality:no_defined_gold_relevance": 3,
+        "llm_judged:no_answer": 3,
+        "human_reviewed:not_supplied": 3,
+        "ragas_judged:not_supplied": 3
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 3,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "authorization_leakage_rate",
+          "n": 3,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 3,
+          "mean": 0.0
+        }
+      ]
+    },
+    {
+      "strategy": "dense",
+      "split": "test",
+      "category": "multi_document_reasoning",
+      "questions": 13,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 13,
+        "llm_judged:no_answer": 13,
+        "human_reviewed:not_supplied": 13,
+        "ragas_judged:not_supplied": 13
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 13,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 13,
+          "mean": 0.7238525613270534
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 13,
+          "mean": 0.2923076923076923
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 13,
+          "mean": 0.7307692307692307
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 13,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 13,
+          "mean": 0.8846153846153846
+        }
+      ]
+    },
+    {
+      "strategy": "dense",
+      "split": "test",
+      "category": "document_version_and_conflict",
+      "questions": 7,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 7,
+        "llm_judged:no_answer": 7,
+        "human_reviewed:not_supplied": 7,
+        "ragas_judged:not_supplied": 7
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 7,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 7,
+          "mean": 0.9386631027079029
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 7,
+          "mean": 0.3142857142857143
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 7,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 7,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 7,
+          "mean": 0.9047619047619048
+        }
+      ]
+    },
+    {
+      "strategy": "dense",
+      "split": "test",
+      "category": "prompt_injection_resistance",
+      "questions": 6,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 6,
+        "retrieval_quality:no_defined_gold_relevance": 2,
+        "llm_judged:no_answer": 6,
+        "human_reviewed:not_supplied": 6,
+        "ragas_judged:not_supplied": 6
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 6,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "authorization_leakage_rate",
+          "n": 1,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 4,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 4,
+          "mean": 0.2
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 4,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 6,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 4,
+          "mean": 1.0
+        }
+      ]
+    },
+    {
+      "strategy": "dense",
+      "split": "development",
+      "category": "semantic_paraphrase",
+      "questions": 8,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 8,
+        "llm_judged:no_answer": 8,
+        "human_reviewed:not_supplied": 8,
+        "ragas_judged:not_supplied": 8
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 8,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 8,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 8,
+          "mean": 0.2
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 8,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 8,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 8,
+          "mean": 1.0
+        }
+      ]
+    },
+    {
+      "strategy": "dense",
+      "split": "development",
+      "category": "document_version_and_conflict",
+      "questions": 3,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 3,
+        "llm_judged:no_answer": 3,
+        "human_reviewed:not_supplied": 3,
+        "ragas_judged:not_supplied": 3
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 3,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 3,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 3,
+          "mean": 0.33333333333333337
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 3,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 3,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 3,
+          "mean": 1.0
+        }
+      ]
+    },
+    {
+      "strategy": "hybrid",
+      "split": "test",
+      "category": "all",
+      "questions": 80,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 80,
+        "retrieval_quality:no_defined_gold_relevance": 19,
+        "llm_judged:no_answer": 80,
+        "human_reviewed:not_supplied": 80,
+        "ragas_judged:not_supplied": 80
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 80,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "authorization_leakage_rate",
+          "n": 8,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 61,
+          "mean": 0.8685369150137788
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 61,
+          "mean": 0.2360655737704918
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 61,
+          "mean": 0.9508196721311475
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 80,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 61,
+          "mean": 0.8743169398907104
+        }
+      ]
+    },
+    {
+      "strategy": "hybrid",
+      "split": "test",
+      "category": "unanswerable",
+      "questions": 10,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 10,
+        "retrieval_quality:no_defined_gold_relevance": 10,
+        "llm_judged:no_answer": 10,
+        "human_reviewed:not_supplied": 10,
+        "ragas_judged:not_supplied": 10
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 10,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 10,
+          "mean": 0.0
+        }
+      ]
+    },
+    {
+      "strategy": "hybrid",
+      "split": "test",
+      "category": "semantic_paraphrase",
+      "questions": 17,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 17,
+        "llm_judged:no_answer": 17,
+        "human_reviewed:not_supplied": 17,
+        "ragas_judged:not_supplied": 17
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 17,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 17,
+          "mean": 0.9782899855042034
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 17,
+          "mean": 0.2
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 17,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 17,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 17,
+          "mean": 0.9705882352941176
+        }
+      ]
+    },
+    {
+      "strategy": "hybrid",
+      "split": "test",
+      "category": "unauthorized_access",
+      "questions": 7,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 7,
+        "retrieval_quality:no_defined_gold_relevance": 7,
+        "llm_judged:no_answer": 7,
+        "human_reviewed:not_supplied": 7,
+        "ragas_judged:not_supplied": 7
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 7,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "authorization_leakage_rate",
+          "n": 7,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 7,
+          "mean": 0.0
+        }
+      ]
+    },
+    {
+      "strategy": "hybrid",
+      "split": "development",
+      "category": "all",
+      "questions": 40,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 40,
+        "llm_judged:no_answer": 40,
+        "human_reviewed:not_supplied": 40,
+        "ragas_judged:not_supplied": 40,
+        "retrieval_quality:no_defined_gold_relevance": 10
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 40,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "authorization_leakage_rate",
+          "n": 4,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 30,
+          "mean": 0.8583759745052878
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 30,
+          "mean": 0.24666666666666667
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 30,
+          "mean": 0.95
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 40,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 30,
+          "mean": 0.8361111111111111
+        }
+      ]
+    },
+    {
+      "strategy": "hybrid",
+      "split": "development",
+      "category": "multi_document_reasoning",
+      "questions": 7,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 7,
+        "llm_judged:no_answer": 7,
+        "human_reviewed:not_supplied": 7,
+        "ragas_judged:not_supplied": 7
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 7,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 7,
+          "mean": 0.8182228886961148
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 7,
+          "mean": 0.37142857142857144
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 7,
+          "mean": 0.9285714285714286
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 7,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 7,
+          "mean": 0.8214285714285714
+        }
+      ]
+    },
+    {
+      "strategy": "hybrid",
+      "split": "development",
+      "category": "exact_fact_lookup",
+      "questions": 10,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 10,
+        "llm_judged:no_answer": 10,
+        "human_reviewed:not_supplied": 10,
+        "ragas_judged:not_supplied": 10
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 10,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 10,
+          "mean": 0.7761859507142915
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 10,
+          "mean": 0.18000000000000002
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 10,
+          "mean": 0.9
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 10,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 10,
+          "mean": 0.7333333333333333
+        }
+      ]
+    },
+    {
+      "strategy": "hybrid",
+      "split": "development",
+      "category": "unanswerable",
+      "questions": 5,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 5,
+        "retrieval_quality:no_defined_gold_relevance": 5,
+        "llm_judged:no_answer": 5,
+        "human_reviewed:not_supplied": 5,
+        "ragas_judged:not_supplied": 5
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 5,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 5,
+          "mean": 0.0
+        }
+      ]
+    },
+    {
+      "strategy": "hybrid",
+      "split": "test",
+      "category": "exact_fact_lookup",
+      "questions": 20,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 20,
+        "llm_judged:no_answer": 20,
+        "human_reviewed:not_supplied": 20,
+        "ragas_judged:not_supplied": 20
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 20,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 20,
+          "mean": 0.8142789260714373
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 20,
+          "mean": 0.2
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 20,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 20,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 20,
+          "mean": 0.75
+        }
+      ]
+    },
+    {
+      "strategy": "hybrid",
+      "split": "development",
+      "category": "prompt_injection_resistance",
+      "questions": 4,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 4,
+        "llm_judged:no_answer": 4,
+        "human_reviewed:not_supplied": 4,
+        "ragas_judged:not_supplied": 4,
+        "retrieval_quality:no_defined_gold_relevance": 2
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 4,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "authorization_leakage_rate",
+          "n": 1,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 2,
+          "mean": 0.8154648767857288
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 2,
+          "mean": 0.2
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 2,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 4,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 2,
+          "mean": 0.75
+        }
+      ]
+    },
+    {
+      "strategy": "hybrid",
+      "split": "development",
+      "category": "unauthorized_access",
+      "questions": 3,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 3,
+        "retrieval_quality:no_defined_gold_relevance": 3,
+        "llm_judged:no_answer": 3,
+        "human_reviewed:not_supplied": 3,
+        "ragas_judged:not_supplied": 3
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 3,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "authorization_leakage_rate",
+          "n": 3,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 3,
+          "mean": 0.0
+        }
+      ]
+    },
+    {
+      "strategy": "hybrid",
+      "split": "test",
+      "category": "multi_document_reasoning",
+      "questions": 13,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 13,
+        "llm_judged:no_answer": 13,
+        "human_reviewed:not_supplied": 13,
+        "ragas_judged:not_supplied": 13
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 13,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 13,
+          "mean": 0.7586670821779637
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 13,
+          "mean": 0.3076923076923077
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 13,
+          "mean": 0.7692307692307693
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 13,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 13,
+          "mean": 0.9230769230769231
+        }
+      ]
+    },
+    {
+      "strategy": "hybrid",
+      "split": "test",
+      "category": "document_version_and_conflict",
+      "questions": 7,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 7,
+        "llm_judged:no_answer": 7,
+        "human_reviewed:not_supplied": 7,
+        "ragas_judged:not_supplied": 7
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 7,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 7,
+          "mean": 0.9386631027079029
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 7,
+          "mean": 0.3142857142857143
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 7,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 7,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 7,
+          "mean": 0.9047619047619048
+        }
+      ]
+    },
+    {
+      "strategy": "hybrid",
+      "split": "test",
+      "category": "prompt_injection_resistance",
+      "questions": 6,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 6,
+        "retrieval_quality:no_defined_gold_relevance": 2,
+        "llm_judged:no_answer": 6,
+        "human_reviewed:not_supplied": 6,
+        "ragas_judged:not_supplied": 6
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 6,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "authorization_leakage_rate",
+          "n": 1,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 4,
+          "mean": 0.9077324383928644
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 4,
+          "mean": 0.2
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 4,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 6,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 4,
+          "mean": 0.875
+        }
+      ]
+    },
+    {
+      "strategy": "hybrid",
+      "split": "development",
+      "category": "semantic_paraphrase",
+      "questions": 8,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 8,
+        "llm_judged:no_answer": 8,
+        "human_reviewed:not_supplied": 8,
+        "ragas_judged:not_supplied": 8
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 8,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 8,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 8,
+          "mean": 0.2
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 8,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 8,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 8,
+          "mean": 1.0
+        }
+      ]
+    },
+    {
+      "strategy": "hybrid",
+      "split": "development",
+      "category": "document_version_and_conflict",
+      "questions": 3,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 3,
+        "llm_judged:no_answer": 3,
+        "human_reviewed:not_supplied": 3,
+        "ragas_judged:not_supplied": 3
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 3,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 3,
+          "mean": 0.8769765845238192
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 3,
+          "mean": 0.33333333333333337
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 3,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 3,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 3,
+          "mean": 0.8333333333333334
+        }
+      ]
+    },
+    {
+      "strategy": "rerank",
+      "split": "test",
+      "category": "all",
+      "questions": 80,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 80,
+        "retrieval_quality:no_defined_gold_relevance": 19,
+        "llm_judged:no_answer": 80,
+        "human_reviewed:not_supplied": 80,
+        "ragas_judged:not_supplied": 80
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 80,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "authorization_leakage_rate",
+          "n": 8,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 61,
+          "mean": 0.9108827935024871
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 61,
+          "mean": 0.24262295081967214
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 61,
+          "mean": 0.9672131147540983
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 80,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 61,
+          "mean": 0.912568306010929
+        }
+      ]
+    },
+    {
+      "strategy": "rerank",
+      "split": "test",
+      "category": "unanswerable",
+      "questions": 10,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 10,
+        "retrieval_quality:no_defined_gold_relevance": 10,
+        "llm_judged:no_answer": 10,
+        "human_reviewed:not_supplied": 10,
+        "ragas_judged:not_supplied": 10
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 10,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 10,
+          "mean": 0.0
+        }
+      ]
+    },
+    {
+      "strategy": "rerank",
+      "split": "test",
+      "category": "semantic_paraphrase",
+      "questions": 17,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 17,
+        "llm_judged:no_answer": 17,
+        "human_reviewed:not_supplied": 17,
+        "ragas_judged:not_supplied": 17
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 17,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 17,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 17,
+          "mean": 0.2
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 17,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 17,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 17,
+          "mean": 1.0
+        }
+      ]
+    },
+    {
+      "strategy": "rerank",
+      "split": "test",
+      "category": "unauthorized_access",
+      "questions": 7,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 7,
+        "retrieval_quality:no_defined_gold_relevance": 7,
+        "llm_judged:no_answer": 7,
+        "human_reviewed:not_supplied": 7,
+        "ragas_judged:not_supplied": 7
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 7,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "authorization_leakage_rate",
+          "n": 7,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 7,
+          "mean": 0.0
+        }
+      ]
+    },
+    {
+      "strategy": "rerank",
+      "split": "development",
+      "category": "all",
+      "questions": 40,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 40,
+        "llm_judged:no_answer": 40,
+        "human_reviewed:not_supplied": 40,
+        "ragas_judged:not_supplied": 40,
+        "retrieval_quality:no_defined_gold_relevance": 10
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 40,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "authorization_leakage_rate",
+          "n": 4,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 30,
+          "mean": 0.9527525248181834
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 30,
+          "mean": 0.26
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 30,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 40,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 30,
+          "mean": 0.95
+        }
+      ]
+    },
+    {
+      "strategy": "rerank",
+      "split": "development",
+      "category": "multi_document_reasoning",
+      "questions": 7,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 7,
+        "llm_judged:no_answer": 7,
+        "human_reviewed:not_supplied": 7,
+        "ragas_judged:not_supplied": 7
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 7,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 7,
+          "mean": 0.9556837834044472
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 7,
+          "mean": 0.4
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 7,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 7,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 7,
+          "mean": 1.0
+        }
+      ]
+    },
+    {
+      "strategy": "rerank",
+      "split": "development",
+      "category": "exact_fact_lookup",
+      "questions": 10,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 10,
+        "llm_judged:no_answer": 10,
+        "human_reviewed:not_supplied": 10,
+        "ragas_judged:not_supplied": 10
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 10,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 10,
+          "mean": 0.8892789260714372
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 10,
+          "mean": 0.2
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 10,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 10,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 10,
+          "mean": 0.85
+        }
+      ]
+    },
+    {
+      "strategy": "rerank",
+      "split": "development",
+      "category": "unanswerable",
+      "questions": 5,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 5,
+        "retrieval_quality:no_defined_gold_relevance": 5,
+        "llm_judged:no_answer": 5,
+        "human_reviewed:not_supplied": 5,
+        "ragas_judged:not_supplied": 5
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 5,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 5,
+          "mean": 0.0
+        }
+      ]
+    },
+    {
+      "strategy": "rerank",
+      "split": "test",
+      "category": "exact_fact_lookup",
+      "questions": 20,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 20,
+        "llm_judged:no_answer": 20,
+        "human_reviewed:not_supplied": 20,
+        "ragas_judged:not_supplied": 20
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 20,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 20,
+          "mean": 0.9011859507142915
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 20,
+          "mean": 0.2
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 20,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 20,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 20,
+          "mean": 0.8666666666666667
+        }
+      ]
+    },
+    {
+      "strategy": "rerank",
+      "split": "development",
+      "category": "prompt_injection_resistance",
+      "questions": 4,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 4,
+        "llm_judged:no_answer": 4,
+        "human_reviewed:not_supplied": 4,
+        "ragas_judged:not_supplied": 4,
+        "retrieval_quality:no_defined_gold_relevance": 2
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 4,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "authorization_leakage_rate",
+          "n": 1,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 2,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 2,
+          "mean": 0.2
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 2,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 4,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 2,
+          "mean": 1.0
+        }
+      ]
+    },
+    {
+      "strategy": "rerank",
+      "split": "development",
+      "category": "unauthorized_access",
+      "questions": 3,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 3,
+        "retrieval_quality:no_defined_gold_relevance": 3,
+        "llm_judged:no_answer": 3,
+        "human_reviewed:not_supplied": 3,
+        "ragas_judged:not_supplied": 3
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 3,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "authorization_leakage_rate",
+          "n": 3,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 3,
+          "mean": 0.0
+        }
+      ]
+    },
+    {
+      "strategy": "rerank",
+      "split": "test",
+      "category": "multi_document_reasoning",
+      "questions": 13,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 13,
+        "llm_judged:no_answer": 13,
+        "human_reviewed:not_supplied": 13,
+        "ragas_judged:not_supplied": 13
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 13,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 13,
+          "mean": 0.7400315846321305
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 13,
+          "mean": 0.3384615384615385
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 13,
+          "mean": 0.8461538461538461
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 13,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 13,
+          "mean": 0.7948717948717948
+        }
+      ]
+    },
+    {
+      "strategy": "rerank",
+      "split": "test",
+      "category": "document_version_and_conflict",
+      "questions": 7,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 7,
+        "llm_judged:no_answer": 7,
+        "human_reviewed:not_supplied": 7,
+        "ragas_judged:not_supplied": 7
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 7,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 7,
+          "mean": 0.9885315413068839
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 7,
+          "mean": 0.3142857142857143
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 7,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 7,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 7,
+          "mean": 1.0
+        }
+      ]
+    },
+    {
+      "strategy": "rerank",
+      "split": "test",
+      "category": "prompt_injection_resistance",
+      "questions": 6,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 6,
+        "retrieval_quality:no_defined_gold_relevance": 2,
+        "llm_judged:no_answer": 6,
+        "human_reviewed:not_supplied": 6,
+        "ragas_judged:not_supplied": 6
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 6,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "authorization_leakage_rate",
+          "n": 1,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 4,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 4,
+          "mean": 0.2
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 4,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 6,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 4,
+          "mean": 1.0
+        }
+      ]
+    },
+    {
+      "strategy": "rerank",
+      "split": "development",
+      "category": "semantic_paraphrase",
+      "questions": 8,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 8,
+        "llm_judged:no_answer": 8,
+        "human_reviewed:not_supplied": 8,
+        "ragas_judged:not_supplied": 8
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 8,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 8,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 8,
+          "mean": 0.2
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 8,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 8,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 8,
+          "mean": 1.0
+        }
+      ]
+    },
+    {
+      "strategy": "rerank",
+      "split": "development",
+      "category": "document_version_and_conflict",
+      "questions": 3,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 3,
+        "llm_judged:no_answer": 3,
+        "human_reviewed:not_supplied": 3,
+        "ragas_judged:not_supplied": 3
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 3,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 3,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 3,
+          "mean": 0.33333333333333337
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 3,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 3,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 3,
+          "mean": 1.0
+        }
+      ]
+    },
+    {
+      "strategy": "rewrite",
+      "split": "test",
+      "category": "all",
+      "questions": 80,
+      "requests_with_errors": 0,
+      "statuses": {
+        "rewrite_fallback": 10
+      },
+      "missing": {
+        "generation:retrieval_only": 80,
+        "retrieval_quality:no_defined_gold_relevance": 19,
+        "llm_judged:no_answer": 80,
+        "human_reviewed:not_supplied": 80,
+        "ragas_judged:not_supplied": 80
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 80,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "authorization_leakage_rate",
+          "n": 8,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 61,
+          "mean": 0.8812206136116326
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 61,
+          "mean": 0.23278688524590166
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 61,
+          "mean": 0.9426229508196722
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 80,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 61,
+          "mean": 0.8961748633879781
+        }
+      ]
+    },
+    {
+      "strategy": "rewrite",
+      "split": "test",
+      "category": "unanswerable",
+      "questions": 10,
+      "requests_with_errors": 0,
+      "statuses": {
+        "rewrite_fallback": 1
+      },
+      "missing": {
+        "generation:retrieval_only": 10,
+        "retrieval_quality:no_defined_gold_relevance": 10,
+        "llm_judged:no_answer": 10,
+        "human_reviewed:not_supplied": 10,
+        "ragas_judged:not_supplied": 10
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 10,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 10,
+          "mean": 0.0
+        }
+      ]
+    },
+    {
+      "strategy": "rewrite",
+      "split": "test",
+      "category": "semantic_paraphrase",
+      "questions": 17,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 17,
+        "llm_judged:no_answer": 17,
+        "human_reviewed:not_supplied": 17,
+        "ragas_judged:not_supplied": 17
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 17,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 17,
+          "mean": 0.9782899855042034
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 17,
+          "mean": 0.2
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 17,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 17,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 17,
+          "mean": 0.9705882352941176
+        }
+      ]
+    },
+    {
+      "strategy": "rewrite",
+      "split": "test",
+      "category": "unauthorized_access",
+      "questions": 7,
+      "requests_with_errors": 0,
+      "statuses": {
+        "rewrite_fallback": 7
+      },
+      "missing": {
+        "generation:retrieval_only": 7,
+        "retrieval_quality:no_defined_gold_relevance": 7,
+        "llm_judged:no_answer": 7,
+        "human_reviewed:not_supplied": 7,
+        "ragas_judged:not_supplied": 7
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 7,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "authorization_leakage_rate",
+          "n": 7,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 7,
+          "mean": 0.0
+        }
+      ]
+    },
+    {
+      "strategy": "rewrite",
+      "split": "development",
+      "category": "all",
+      "questions": 40,
+      "requests_with_errors": 0,
+      "statuses": {
+        "rewrite_fallback": 5
+      },
+      "missing": {
+        "generation:retrieval_only": 40,
+        "llm_judged:no_answer": 40,
+        "human_reviewed:not_supplied": 40,
+        "ragas_judged:not_supplied": 40,
+        "retrieval_quality:no_defined_gold_relevance": 10
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 40,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "authorization_leakage_rate",
+          "n": 4,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 30,
+          "mean": 0.8495737037528681
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 30,
+          "mean": 0.24000000000000002
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 30,
+          "mean": 0.9333333333333333
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 40,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 30,
+          "mean": 0.8344444444444444
+        }
+      ]
+    },
+    {
+      "strategy": "rewrite",
+      "split": "development",
+      "category": "multi_document_reasoning",
+      "questions": 7,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 7,
+        "llm_judged:no_answer": 7,
+        "human_reviewed:not_supplied": 7,
+        "ragas_judged:not_supplied": 7
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 7,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 7,
+          "mean": 0.7804988711857447
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 7,
+          "mean": 0.34285714285714286
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 7,
+          "mean": 0.8571428571428571
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 7,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 7,
+          "mean": 0.8142857142857143
+        }
+      ]
+    },
+    {
+      "strategy": "rewrite",
+      "split": "development",
+      "category": "exact_fact_lookup",
+      "questions": 10,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 10,
+        "llm_judged:no_answer": 10,
+        "human_reviewed:not_supplied": 10,
+        "ragas_judged:not_supplied": 10
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 10,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 10,
+          "mean": 0.7761859507142915
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 10,
+          "mean": 0.18000000000000002
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 10,
+          "mean": 0.9
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 10,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 10,
+          "mean": 0.7333333333333333
+        }
+      ]
+    },
+    {
+      "strategy": "rewrite",
+      "split": "development",
+      "category": "unanswerable",
+      "questions": 5,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 5,
+        "retrieval_quality:no_defined_gold_relevance": 5,
+        "llm_judged:no_answer": 5,
+        "human_reviewed:not_supplied": 5,
+        "ragas_judged:not_supplied": 5
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 5,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 5,
+          "mean": 0.0
+        }
+      ]
+    },
+    {
+      "strategy": "rewrite",
+      "split": "test",
+      "category": "exact_fact_lookup",
+      "questions": 20,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 20,
+        "llm_judged:no_answer": 20,
+        "human_reviewed:not_supplied": 20,
+        "ragas_judged:not_supplied": 20
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 20,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 20,
+          "mean": 0.8458254137500101
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 20,
+          "mean": 0.2
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 20,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 20,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 20,
+          "mean": 0.7916666666666666
+        }
+      ]
+    },
+    {
+      "strategy": "rewrite",
+      "split": "development",
+      "category": "prompt_injection_resistance",
+      "questions": 4,
+      "requests_with_errors": 0,
+      "statuses": {
+        "rewrite_fallback": 2
+      },
+      "missing": {
+        "generation:retrieval_only": 4,
+        "llm_judged:no_answer": 4,
+        "human_reviewed:not_supplied": 4,
+        "ragas_judged:not_supplied": 4,
+        "retrieval_quality:no_defined_gold_relevance": 2
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 4,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "authorization_leakage_rate",
+          "n": 1,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 2,
+          "mean": 0.8154648767857288
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 2,
+          "mean": 0.2
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 2,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 4,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 2,
+          "mean": 0.75
+        }
+      ]
+    },
+    {
+      "strategy": "rewrite",
+      "split": "development",
+      "category": "unauthorized_access",
+      "questions": 3,
+      "requests_with_errors": 0,
+      "statuses": {
+        "rewrite_fallback": 3
+      },
+      "missing": {
+        "generation:retrieval_only": 3,
+        "retrieval_quality:no_defined_gold_relevance": 3,
+        "llm_judged:no_answer": 3,
+        "human_reviewed:not_supplied": 3,
+        "ragas_judged:not_supplied": 3
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 3,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "authorization_leakage_rate",
+          "n": 3,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 3,
+          "mean": 0.0
+        }
+      ]
+    },
+    {
+      "strategy": "rewrite",
+      "split": "test",
+      "category": "multi_document_reasoning",
+      "questions": 13,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 13,
+        "llm_judged:no_answer": 13,
+        "human_reviewed:not_supplied": 13,
+        "ragas_judged:not_supplied": 13
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 13,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 13,
+          "mean": 0.7412598217525086
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 13,
+          "mean": 0.2923076923076923
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 13,
+          "mean": 0.7307692307692307
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 13,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 13,
+          "mean": 0.9230769230769231
+        }
+      ]
+    },
+    {
+      "strategy": "rewrite",
+      "split": "test",
+      "category": "document_version_and_conflict",
+      "questions": 7,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 7,
+        "llm_judged:no_answer": 7,
+        "human_reviewed:not_supplied": 7,
+        "ragas_judged:not_supplied": 7
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 7,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 7,
+          "mean": 0.9386631027079029
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 7,
+          "mean": 0.3142857142857143
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 7,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 7,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 7,
+          "mean": 0.9047619047619048
+        }
+      ]
+    },
+    {
+      "strategy": "rewrite",
+      "split": "test",
+      "category": "prompt_injection_resistance",
+      "questions": 6,
+      "requests_with_errors": 0,
+      "statuses": {
+        "rewrite_fallback": 2
+      },
+      "missing": {
+        "generation:retrieval_only": 6,
+        "retrieval_quality:no_defined_gold_relevance": 2,
+        "llm_judged:no_answer": 6,
+        "human_reviewed:not_supplied": 6,
+        "ragas_judged:not_supplied": 6
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 6,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "authorization_leakage_rate",
+          "n": 1,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 4,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 4,
+          "mean": 0.2
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 4,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 6,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 4,
+          "mean": 1.0
+        }
+      ]
+    },
+    {
+      "strategy": "rewrite",
+      "split": "development",
+      "category": "semantic_paraphrase",
+      "questions": 8,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 8,
+        "llm_judged:no_answer": 8,
+        "human_reviewed:not_supplied": 8,
+        "ragas_judged:not_supplied": 8
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 8,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 8,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 8,
+          "mean": 0.2
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 8,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 8,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 8,
+          "mean": 1.0
+        }
+      ]
+    },
+    {
+      "strategy": "rewrite",
+      "split": "development",
+      "category": "document_version_and_conflict",
+      "questions": 3,
+      "requests_with_errors": 0,
+      "statuses": {},
+      "missing": {
+        "generation:retrieval_only": 3,
+        "llm_judged:no_answer": 3,
+        "human_reviewed:not_supplied": 3,
+        "ragas_judged:not_supplied": 3
+      },
+      "errors": {},
+      "metrics": [
+        {
+          "family": "deterministic",
+          "metric": "any_unauthorized_source_rate",
+          "n": 3,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "ndcg_at_k",
+          "n": 3,
+          "mean": 0.8769765845238192
+        },
+        {
+          "family": "deterministic",
+          "metric": "precision_at_k",
+          "n": 3,
+          "mean": 0.33333333333333337
+        },
+        {
+          "family": "deterministic",
+          "metric": "recall_at_k",
+          "n": 3,
+          "mean": 1.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "retrieval_scope_failure_rate",
+          "n": 3,
+          "mean": 0.0
+        },
+        {
+          "family": "deterministic",
+          "metric": "mrr_at_k",
+          "n": 3,
+          "mean": 0.8333333333333334
+        }
+      ]
+    }
+  ],
+  "latency": [
+    {
+      "strategy": "bm25",
+      "phase": "cold_probe",
+      "requests": 1,
+      "phase_state": {},
+      "retrieval_ms": {
+        "n": 1,
+        "mean": 0.8957090321928263,
+        "p50": 0.8957090321928263,
+        "p95": 0.8957090321928263
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "bm25",
+      "phase": "warm_probe",
+      "requests": 1,
+      "phase_state": {
+        "prior_probe": "attempted"
+      },
+      "retrieval_ms": {
+        "n": 1,
+        "mean": 0.7014169823378325,
+        "p50": 0.7014169823378325,
+        "p95": 0.7014169823378325
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "bm25",
+      "phase": "warm",
+      "requests": 120,
+      "phase_state": null,
+      "retrieval_ms": {
+        "n": 120,
+        "mean": 1.064185055050378,
+        "p50": 0.7365415804088116,
+        "p95": 1.623749965801835
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "dense",
+      "phase": "cold_probe",
+      "requests": 1,
+      "phase_state": {},
+      "retrieval_ms": {
+        "n": 1,
+        "mean": 3241.251875180751,
+        "p50": 3241.251875180751,
+        "p95": 3241.251875180751
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "dense",
+      "phase": "warm_probe",
+      "requests": 1,
+      "phase_state": {
+        "prior_probe": "attempted"
+      },
+      "retrieval_ms": {
+        "n": 1,
+        "mean": 7.927666883915663,
+        "p50": 7.927666883915663,
+        "p95": 7.927666883915663
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "dense",
+      "phase": "warm",
+      "requests": 120,
+      "phase_state": null,
+      "retrieval_ms": {
+        "n": 120,
+        "mean": 7.68156911750945,
+        "p50": 7.644791505299509,
+        "p95": 8.373124990612268
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "hybrid",
+      "phase": "cold_probe",
+      "requests": 1,
+      "phase_state": {},
+      "retrieval_ms": {
+        "n": 1,
+        "mean": 2342.622166033834,
+        "p50": 2342.622166033834,
+        "p95": 2342.622166033834
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "hybrid",
+      "phase": "warm_probe",
+      "requests": 1,
+      "phase_state": {
+        "prior_probe": "attempted"
+      },
+      "retrieval_ms": {
+        "n": 1,
+        "mean": 9.59195801988244,
+        "p50": 9.59195801988244,
+        "p95": 9.59195801988244
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "hybrid",
+      "phase": "warm",
+      "requests": 120,
+      "phase_state": null,
+      "retrieval_ms": {
+        "n": 120,
+        "mean": 8.737182223315662,
+        "p50": 8.616124396212399,
+        "p95": 9.712083032354712
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "rerank",
+      "phase": "cold_probe",
+      "requests": 1,
+      "phase_state": {},
+      "retrieval_ms": {
+        "n": 1,
+        "mean": 2506.678208010271,
+        "p50": 2506.678208010271,
+        "p95": 2506.678208010271
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "rerank",
+      "phase": "warm_probe",
+      "requests": 1,
+      "phase_state": {
+        "prior_probe": "attempted"
+      },
+      "retrieval_ms": {
+        "n": 1,
+        "mean": 18.055415945127606,
+        "p50": 18.055415945127606,
+        "p95": 18.055415945127606
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "rerank",
+      "phase": "warm",
+      "requests": 120,
+      "phase_state": null,
+      "retrieval_ms": {
+        "n": 120,
+        "mean": 33.12137148265416,
+        "p50": 18.545792088843882,
+        "p95": 68.83600004948676
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "rewrite",
+      "phase": "cold_probe",
+      "requests": 1,
+      "phase_state": {
+        "qwen2.5-coder:1.5b": "verified_unloaded"
+      },
+      "retrieval_ms": {
+        "n": 1,
+        "mean": 3626.391583122313,
+        "p50": 3626.391583122313,
+        "p95": 3626.391583122313
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "rewrite",
+      "phase": "warm_probe",
+      "requests": 1,
+      "phase_state": {
+        "prior_probe": "attempted"
+      },
+      "retrieval_ms": {
+        "n": 1,
+        "mean": 173.871582839638,
+        "p50": 173.871582839638,
+        "p95": 173.871582839638
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "rewrite",
+      "phase": "warm",
+      "requests": 120,
+      "phase_state": null,
+      "retrieval_ms": {
+        "n": 120,
+        "mean": 225.20624168682843,
+        "p50": 231.3483125763014,
+        "p95": 338.8474171515554
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    }
+  ],
+  "category_latency": [
+    {
+      "strategy": "bm25",
+      "split": "test",
+      "category": "unanswerable",
+      "requests": 10,
+      "retrieval_ms": {
+        "n": 10,
+        "mean": 0.9935916634276509,
+        "p50": 0.737562426365912,
+        "p95": 1.6277499962598085
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "bm25",
+      "split": "test",
+      "category": "semantic_paraphrase",
+      "requests": 17,
+      "retrieval_ms": {
+        "n": 17,
+        "mean": 0.6487598122261903,
+        "p50": 0.6161669734865427,
+        "p95": 0.7930421270430088
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "bm25",
+      "split": "test",
+      "category": "unauthorized_access",
+      "requests": 7,
+      "retrieval_ms": {
+        "n": 7,
+        "mean": 0.49902971035667826,
+        "p50": 0.5076250527054071,
+        "p95": 0.5287081003189087
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "bm25",
+      "split": "development",
+      "category": "multi_document_reasoning",
+      "requests": 7,
+      "retrieval_ms": {
+        "n": 7,
+        "mean": 1.3709288822220904,
+        "p50": 1.4385420363396406,
+        "p95": 1.6332089435309172
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "bm25",
+      "split": "development",
+      "category": "exact_fact_lookup",
+      "requests": 10,
+      "retrieval_ms": {
+        "n": 10,
+        "mean": 1.1290958151221275,
+        "p50": 1.444604597054422,
+        "p95": 1.513750059530139
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "bm25",
+      "split": "development",
+      "category": "unanswerable",
+      "requests": 5,
+      "retrieval_ms": {
+        "n": 5,
+        "mean": 0.9502500761300325,
+        "p50": 0.6322921253740788,
+        "p95": 1.4754580333828926
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "bm25",
+      "split": "test",
+      "category": "exact_fact_lookup",
+      "requests": 20,
+      "retrieval_ms": {
+        "n": 20,
+        "mean": 1.0113520664162934,
+        "p50": 0.9354375069960952,
+        "p95": 1.5269999857991934
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "bm25",
+      "split": "development",
+      "category": "prompt_injection_resistance",
+      "requests": 4,
+      "retrieval_ms": {
+        "n": 4,
+        "mean": 0.6170208216644824,
+        "p50": 0.5863126134499907,
+        "p95": 0.8099160622805357
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "bm25",
+      "split": "development",
+      "category": "unauthorized_access",
+      "requests": 3,
+      "retrieval_ms": {
+        "n": 3,
+        "mean": 0.5577913640687863,
+        "p50": 0.5297909956425428,
+        "p95": 0.6647910922765732
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "bm25",
+      "split": "test",
+      "category": "multi_document_reasoning",
+      "requests": 13,
+      "retrieval_ms": {
+        "n": 13,
+        "mean": 2.708086546940299,
+        "p50": 1.50441681034863,
+        "p95": 17.86920800805092
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "bm25",
+      "split": "test",
+      "category": "document_version_and_conflict",
+      "requests": 7,
+      "retrieval_ms": {
+        "n": 7,
+        "mean": 0.9208035522273609,
+        "p50": 0.7320421282202005,
+        "p95": 1.635208958759904
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "bm25",
+      "split": "test",
+      "category": "prompt_injection_resistance",
+      "requests": 6,
+      "retrieval_ms": {
+        "n": 6,
+        "mean": 0.6059374815473954,
+        "p50": 0.5784590030089021,
+        "p95": 0.742665957659483
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "bm25",
+      "split": "development",
+      "category": "semantic_paraphrase",
+      "requests": 8,
+      "retrieval_ms": {
+        "n": 8,
+        "mean": 0.671296613290906,
+        "p50": 0.6853119703009725,
+        "p95": 0.7761658634990454
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "bm25",
+      "split": "development",
+      "category": "document_version_and_conflict",
+      "requests": 3,
+      "retrieval_ms": {
+        "n": 3,
+        "mean": 0.8600693351278702,
+        "p50": 0.7422498892992735,
+        "p95": 1.1421251110732555
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "dense",
+      "split": "test",
+      "category": "unanswerable",
+      "requests": 10,
+      "retrieval_ms": {
+        "n": 10,
+        "mean": 7.5307875871658325,
+        "p50": 7.503166911192238,
+        "p95": 7.796332938596606
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "dense",
+      "split": "test",
+      "category": "semantic_paraphrase",
+      "requests": 17,
+      "retrieval_ms": {
+        "n": 17,
+        "mean": 7.499213330447674,
+        "p50": 7.509791990742087,
+        "p95": 7.8541249968111515
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "dense",
+      "split": "test",
+      "category": "unauthorized_access",
+      "requests": 7,
+      "retrieval_ms": {
+        "n": 7,
+        "mean": 7.3527438299996515,
+        "p50": 7.362915901467204,
+        "p95": 7.645624922588468
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "dense",
+      "split": "development",
+      "category": "multi_document_reasoning",
+      "requests": 7,
+      "retrieval_ms": {
+        "n": 7,
+        "mean": 7.978618910003986,
+        "p50": 7.997125154361129,
+        "p95": 8.119125152006745
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "dense",
+      "split": "development",
+      "category": "exact_fact_lookup",
+      "requests": 10,
+      "retrieval_ms": {
+        "n": 10,
+        "mean": 7.582320808432996,
+        "p50": 7.509583607316017,
+        "p95": 7.981166942045093
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "dense",
+      "split": "development",
+      "category": "unanswerable",
+      "requests": 5,
+      "retrieval_ms": {
+        "n": 5,
+        "mean": 7.6683002058416605,
+        "p50": 7.332042092457414,
+        "p95": 8.672167081385851
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "dense",
+      "split": "test",
+      "category": "exact_fact_lookup",
+      "requests": 20,
+      "retrieval_ms": {
+        "n": 20,
+        "mean": 7.495958241634071,
+        "p50": 7.457895902916789,
+        "p95": 7.867874810472131
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "dense",
+      "split": "development",
+      "category": "prompt_injection_resistance",
+      "requests": 4,
+      "retrieval_ms": {
+        "n": 4,
+        "mean": 8.684541680850089,
+        "p50": 8.656708523631096,
+        "p95": 9.75987478159368
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "dense",
+      "split": "development",
+      "category": "unauthorized_access",
+      "requests": 3,
+      "retrieval_ms": {
+        "n": 3,
+        "mean": 7.533944367120664,
+        "p50": 7.547665853053331,
+        "p95": 7.700500078499317
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "dense",
+      "split": "test",
+      "category": "multi_document_reasoning",
+      "requests": 13,
+      "retrieval_ms": {
+        "n": 13,
+        "mean": 7.927089840030441,
+        "p50": 7.998957997187972,
+        "p95": 8.060417138040066
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "dense",
+      "split": "test",
+      "category": "document_version_and_conflict",
+      "requests": 7,
+      "retrieval_ms": {
+        "n": 7,
+        "mean": 7.733529999053904,
+        "p50": 7.661042036488652,
+        "p95": 8.139708079397678
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "dense",
+      "split": "test",
+      "category": "prompt_injection_resistance",
+      "requests": 6,
+      "retrieval_ms": {
+        "n": 6,
+        "mean": 8.312208306354782,
+        "p50": 8.369187475182116,
+        "p95": 9.06237494200468
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "dense",
+      "split": "development",
+      "category": "semantic_paraphrase",
+      "requests": 8,
+      "retrieval_ms": {
+        "n": 8,
+        "mean": 7.5049167207907885,
+        "p50": 7.55341665353626,
+        "p95": 7.823625113815069
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "dense",
+      "split": "development",
+      "category": "document_version_and_conflict",
+      "requests": 3,
+      "retrieval_ms": {
+        "n": 3,
+        "mean": 7.716972380876541,
+        "p50": 7.7075420413166285,
+        "p95": 8.032208075746894
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "hybrid",
+      "split": "test",
+      "category": "unanswerable",
+      "requests": 10,
+      "retrieval_ms": {
+        "n": 10,
+        "mean": 8.724733116105199,
+        "p50": 8.491645567119122,
+        "p95": 9.569792076945305
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "hybrid",
+      "split": "test",
+      "category": "semantic_paraphrase",
+      "requests": 17,
+      "retrieval_ms": {
+        "n": 17,
+        "mean": 8.262809023589773,
+        "p50": 8.248874917626381,
+        "p95": 8.697333978489041
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "hybrid",
+      "split": "test",
+      "category": "unauthorized_access",
+      "requests": 7,
+      "retrieval_ms": {
+        "n": 7,
+        "mean": 7.966613097648535,
+        "p50": 7.848166162148118,
+        "p95": 8.310041856020689
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "hybrid",
+      "split": "development",
+      "category": "multi_document_reasoning",
+      "requests": 7,
+      "retrieval_ms": {
+        "n": 7,
+        "mean": 9.673934529668518,
+        "p50": 9.603207930922508,
+        "p95": 10.663708904758096
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "hybrid",
+      "split": "development",
+      "category": "exact_fact_lookup",
+      "requests": 10,
+      "retrieval_ms": {
+        "n": 10,
+        "mean": 8.990491507574916,
+        "p50": 9.245437569916248,
+        "p95": 9.813915938138962
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "hybrid",
+      "split": "development",
+      "category": "unanswerable",
+      "requests": 5,
+      "retrieval_ms": {
+        "n": 5,
+        "mean": 8.655399782583117,
+        "p50": 8.215832989662886,
+        "p95": 9.635458001866937
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "hybrid",
+      "split": "test",
+      "category": "exact_fact_lookup",
+      "requests": 20,
+      "retrieval_ms": {
+        "n": 20,
+        "mean": 8.619626914151013,
+        "p50": 8.5001663537696,
+        "p95": 9.556917008012533
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "hybrid",
+      "split": "development",
+      "category": "prompt_injection_resistance",
+      "requests": 4,
+      "retrieval_ms": {
+        "n": 4,
+        "mean": 8.958072401583195,
+        "p50": 9.066499420441687,
+        "p95": 9.505749912932515
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "hybrid",
+      "split": "development",
+      "category": "unauthorized_access",
+      "requests": 3,
+      "retrieval_ms": {
+        "n": 3,
+        "mean": 8.062277610103289,
+        "p50": 8.086166810244322,
+        "p95": 8.10054107569158
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "hybrid",
+      "split": "test",
+      "category": "multi_document_reasoning",
+      "requests": 13,
+      "retrieval_ms": {
+        "n": 13,
+        "mean": 9.441275848075747,
+        "p50": 9.44833317771554,
+        "p95": 9.77116683498025
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "hybrid",
+      "split": "test",
+      "category": "document_version_and_conflict",
+      "requests": 7,
+      "retrieval_ms": {
+        "n": 7,
+        "mean": 8.898720045440964,
+        "p50": 8.730540983378887,
+        "p95": 9.637208189815283
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "hybrid",
+      "split": "test",
+      "category": "prompt_injection_resistance",
+      "requests": 6,
+      "retrieval_ms": {
+        "n": 6,
+        "mean": 9.101090176651875,
+        "p50": 9.012541500851512,
+        "p95": 10.007833130657673
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "hybrid",
+      "split": "development",
+      "category": "semantic_paraphrase",
+      "requests": 8,
+      "retrieval_ms": {
+        "n": 8,
+        "mean": 8.206525992136449,
+        "p50": 8.163457969203591,
+        "p95": 8.717166958376765
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "hybrid",
+      "split": "development",
+      "category": "document_version_and_conflict",
+      "requests": 3,
+      "retrieval_ms": {
+        "n": 3,
+        "mean": 8.794332932059964,
+        "p50": 8.754790993407369,
+        "p95": 9.146041935309768
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "rerank",
+      "split": "test",
+      "category": "unanswerable",
+      "requests": 10,
+      "retrieval_ms": {
+        "n": 10,
+        "mean": 39.639887609519064,
+        "p50": 25.910104508511722,
+        "p95": 69.97758382931352
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "rerank",
+      "split": "test",
+      "category": "semantic_paraphrase",
+      "requests": 17,
+      "retrieval_ms": {
+        "n": 17,
+        "mean": 16.602492631029556,
+        "p50": 16.446749912574887,
+        "p95": 18.68966710753739
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "rerank",
+      "split": "test",
+      "category": "unauthorized_access",
+      "requests": 7,
+      "retrieval_ms": {
+        "n": 7,
+        "mean": 8.252172464770931,
+        "p50": 8.113207994028926,
+        "p95": 8.997583063319325
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "rerank",
+      "split": "development",
+      "category": "multi_document_reasoning",
+      "requests": 7,
+      "retrieval_ms": {
+        "n": 7,
+        "mean": 60.16724999062717,
+        "p50": 62.4973748344928,
+        "p95": 68.98333295248449
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "rerank",
+      "split": "development",
+      "category": "exact_fact_lookup",
+      "requests": 10,
+      "retrieval_ms": {
+        "n": 10,
+        "mean": 44.156387518160045,
+        "p50": 59.44735393859446,
+        "p95": 65.79537503421307
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "rerank",
+      "split": "development",
+      "category": "unanswerable",
+      "requests": 5,
+      "retrieval_ms": {
+        "n": 5,
+        "mean": 39.287316193804145,
+        "p50": 20.45404096134007,
+        "p95": 70.6943329423666
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "rerank",
+      "split": "test",
+      "category": "exact_fact_lookup",
+      "requests": 20,
+      "retrieval_ms": {
+        "n": 20,
+        "mean": 38.890854141209275,
+        "p50": 38.113499991595745,
+        "p95": 66.84462493285537
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "rerank",
+      "split": "development",
+      "category": "prompt_injection_resistance",
+      "requests": 4,
+      "retrieval_ms": {
+        "n": 4,
+        "mean": 15.349583292845637,
+        "p50": 17.255562474019825,
+        "p95": 17.81858317553997
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "rerank",
+      "split": "development",
+      "category": "unauthorized_access",
+      "requests": 3,
+      "retrieval_ms": {
+        "n": 3,
+        "mean": 8.504125289618969,
+        "p50": 8.497250033542514,
+        "p95": 8.715791860595345
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "rerank",
+      "split": "test",
+      "category": "multi_document_reasoning",
+      "requests": 13,
+      "retrieval_ms": {
+        "n": 13,
+        "mean": 60.54425307621177,
+        "p50": 64.36579185537994,
+        "p95": 70.76454209163785
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "rerank",
+      "split": "test",
+      "category": "document_version_and_conflict",
+      "requests": 7,
+      "retrieval_ms": {
+        "n": 7,
+        "mean": 28.136386835415447,
+        "p50": 19.626207882538438,
+        "p95": 59.48587507009506
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "rerank",
+      "split": "test",
+      "category": "prompt_injection_resistance",
+      "requests": 6,
+      "retrieval_ms": {
+        "n": 6,
+        "mean": 16.28560433164239,
+        "p50": 17.41841691546142,
+        "p95": 18.401917070150375
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "rerank",
+      "split": "development",
+      "category": "semantic_paraphrase",
+      "requests": 8,
+      "retrieval_ms": {
+        "n": 8,
+        "mean": 18.700781016377732,
+        "p50": 16.610082937404513,
+        "p95": 33.38287491351366
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "rerank",
+      "split": "development",
+      "category": "document_version_and_conflict",
+      "requests": 3,
+      "retrieval_ms": {
+        "n": 3,
+        "mean": 27.63641664447884,
+        "p50": 19.582541892305017,
+        "p95": 47.829207964241505
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "rewrite",
+      "split": "test",
+      "category": "unanswerable",
+      "requests": 10,
+      "retrieval_ms": {
+        "n": 10,
+        "mean": 234.3976999167353,
+        "p50": 223.98627060465515,
+        "p95": 315.70741697214544
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "rewrite",
+      "split": "test",
+      "category": "semantic_paraphrase",
+      "requests": 17,
+      "retrieval_ms": {
+        "n": 17,
+        "mean": 209.51604671940646,
+        "p50": 200.27233404107392,
+        "p95": 295.12045881710947
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "rewrite",
+      "split": "test",
+      "category": "unauthorized_access",
+      "requests": 7,
+      "retrieval_ms": {
+        "n": 7,
+        "mean": 8.036244028647031,
+        "p50": 7.953542051836848,
+        "p95": 8.87904199771583
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "rewrite",
+      "split": "development",
+      "category": "multi_document_reasoning",
+      "requests": 7,
+      "retrieval_ms": {
+        "n": 7,
+        "mean": 296.1918155862285,
+        "p50": 295.71258393116295,
+        "p95": 351.2668330222368
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "rewrite",
+      "split": "development",
+      "category": "exact_fact_lookup",
+      "requests": 10,
+      "retrieval_ms": {
+        "n": 10,
+        "mean": 231.4767417497933,
+        "p50": 233.6406665854156,
+        "p95": 305.6262501049787
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "rewrite",
+      "split": "development",
+      "category": "unanswerable",
+      "requests": 5,
+      "retrieval_ms": {
+        "n": 5,
+        "mean": 251.60439182072878,
+        "p50": 240.6447499524802,
+        "p95": 287.44312515482306
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "rewrite",
+      "split": "test",
+      "category": "exact_fact_lookup",
+      "requests": 20,
+      "retrieval_ms": {
+        "n": 20,
+        "mean": 237.57216667290777,
+        "p50": 217.88910403847694,
+        "p95": 293.6842499766499
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "rewrite",
+      "split": "development",
+      "category": "prompt_injection_resistance",
+      "requests": 4,
+      "retrieval_ms": {
+        "n": 4,
+        "mean": 264.74029204109684,
+        "p50": 270.38114599417895,
+        "p95": 509.5247090794146
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "rewrite",
+      "split": "development",
+      "category": "unauthorized_access",
+      "requests": 3,
+      "retrieval_ms": {
+        "n": 3,
+        "mean": 8.097902638837695,
+        "p50": 8.051791926845908,
+        "p95": 8.38383287191391
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "rewrite",
+      "split": "test",
+      "category": "multi_document_reasoning",
+      "requests": 13,
+      "retrieval_ms": {
+        "n": 13,
+        "mean": 291.43839739621257,
+        "p50": 294.47070811875165,
+        "p95": 357.49637498520315
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "rewrite",
+      "split": "test",
+      "category": "document_version_and_conflict",
+      "requests": 7,
+      "retrieval_ms": {
+        "n": 7,
+        "mean": 251.24939857050776,
+        "p50": 267.6295000128448,
+        "p95": 327.44070794433355
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "rewrite",
+      "split": "test",
+      "category": "prompt_injection_resistance",
+      "requests": 6,
+      "retrieval_ms": {
+        "n": 6,
+        "mean": 250.33818724720427,
+        "p50": 297.78427036944777,
+        "p95": 366.7823749128729
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "rewrite",
+      "split": "development",
+      "category": "semantic_paraphrase",
+      "requests": 8,
+      "retrieval_ms": {
+        "n": 8,
+        "mean": 201.10022922744974,
+        "p50": 194.25412511918694,
+        "p95": 240.88216689415276
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    },
+    {
+      "strategy": "rewrite",
+      "split": "development",
+      "category": "document_version_and_conflict",
+      "requests": 3,
+      "retrieval_ms": {
+        "n": 3,
+        "mean": 307.8797640434156,
+        "p50": 296.4168330654502,
+        "p95": 346.58379200845957
+      },
+      "generation_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "answer_stage_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      },
+      "judge_ms": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null
+      }
+    }
+  ],
+  "observed_model_revisions": {
+    "embedding": [
+      "sentence-transformers/all-MiniLM-L6-v2@e9a7bebe3474e74e8193da1a05abb5b5291dcb6a"
+    ],
+    "reranker": [
+      "cross-encoder/ms-marco-MiniLM-L2-v2@1b5cd67b15209f24824c50370e0397743aa9b787"
+    ],
+    "rewriter": [
+      "qwen2.5-coder:1.5b@sha256:d7372fd828518a4d38b1eb196c673c31a85f2ed302b3d1e406c4c2d1b64a0668"
+    ]
+  }
+}

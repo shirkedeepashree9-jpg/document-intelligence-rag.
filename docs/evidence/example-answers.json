@@ -1,0 +1,129 @@
+{
+  "answerable": {
+    "status": "answered",
+    "answer": "45 simulation cycles",
+    "reason": null,
+    "citations": [
+      {
+        "source_id": "S1",
+        "document_id": "NOV-MNT-NVM-103",
+        "document_name": "Morrow Index Carousel | Maintenance Schedule",
+        "filename": "NOV-MNT-NVM-103-v2.0.pdf",
+        "version": "2.0",
+        "page_number": 2,
+        "chunk_id": "2c0914b4fe400b0b6689d7fc231c105ef1f756b49acba2f1a6fa756faf4ceb1a",
+        "excerpts": [
+          "45 simulation cycles"
+        ]
+      }
+    ],
+    "conflicts": [],
+    "model": "qwen2.5:1.5b",
+    "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b"
+  },
+  "conflict": {
+    "status": "conflict",
+    "answer": "The retrieved active documents give different maintenance intervals. A single interval cannot be established.",
+    "reason": "active_conflict",
+    "citations": [
+      {
+        "source_id": "S1",
+        "document_id": "NOV-MNT-NVM-101",
+        "document_name": "Lumen Axial Sorter | Maintenance Schedule",
+        "filename": "NOV-MNT-NVM-101-v2.0.pdf",
+        "version": "2.0",
+        "page_number": 2,
+        "chunk_id": "97eb5ba3160979a66a6deffd250230c16b15aa2307c1444fbb4278fb5c137fb1",
+        "excerpts": [
+          "Check interval\n30 simulation cycles"
+        ]
+      },
+      {
+        "source_id": "S2",
+        "document_id": "NOV-QPL-NVM-101",
+        "document_name": "Lumen Axial Sorter | Quality Policy",
+        "filename": "NOV-QPL-NVM-101-v1.0.pdf",
+        "version": "1.0",
+        "page_number": 2,
+        "chunk_id": "04727d7a73177bfab23a4bb16f17a02c912a719ece017c52536732a38cc54019",
+        "excerpts": [
+          "Maintenance check interval\n34 simulation cycles"
+        ]
+      }
+    ],
+    "conflicts": [
+      {
+        "kind": "active_conflict",
+        "machine_id": "NVM-101",
+        "field": "maintenance_interval",
+        "values": [
+          "30 simulation cycles",
+          "34 simulation cycles"
+        ],
+        "citation_ids": [
+          "S1",
+          "S2"
+        ]
+      }
+    ],
+    "model": "qwen2.5:1.5b",
+    "model_revision": null
+  },
+  "history": {
+    "status": "conflict",
+    "answer": "The retrieved historical revisions give different maintenance intervals.",
+    "reason": "historical_difference",
+    "citations": [
+      {
+        "source_id": "S1",
+        "document_id": "NOV-MNT-NVM-103",
+        "document_name": "Morrow Index Carousel | Maintenance Schedule",
+        "filename": "NOV-MNT-NVM-103-v2.0.pdf",
+        "version": "2.0",
+        "page_number": 2,
+        "chunk_id": "2c0914b4fe400b0b6689d7fc231c105ef1f756b49acba2f1a6fa756faf4ceb1a",
+        "excerpts": [
+          "Check interval\n45 simulation cycles"
+        ]
+      },
+      {
+        "source_id": "S2",
+        "document_id": "NOV-MNT-NVM-103",
+        "document_name": "Morrow Index Carousel | Maintenance Schedule",
+        "filename": "NOV-MNT-NVM-103-v1.0.pdf",
+        "version": "1.0",
+        "page_number": 2,
+        "chunk_id": "70d8946a8d50b60051f394797f074c516140304c91e4ae11bd3083a73ebb0173",
+        "excerpts": [
+          "Check interval\n60 simulation cycles"
+        ]
+      }
+    ],
+    "conflicts": [
+      {
+        "kind": "historical_difference",
+        "machine_id": "NVM-103",
+        "field": "maintenance_interval",
+        "values": [
+          "45 simulation cycles",
+          "60 simulation cycles"
+        ],
+        "citation_ids": [
+          "S1",
+          "S2"
+        ]
+      }
+    ],
+    "model": "qwen2.5:1.5b",
+    "model_revision": null
+  },
+  "unanswerable": {
+    "status": "abstained",
+    "answer": "The retrieved sources do not support a reliable answer.",
+    "reason": "invalid_output",
+    "citations": [],
+    "conflicts": [],
+    "model": "qwen2.5:1.5b",
+    "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b"
+  }
+}

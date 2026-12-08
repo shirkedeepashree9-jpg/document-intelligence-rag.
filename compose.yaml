@@ -1,0 +1,125 @@
+name: nova-docintel
+
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.19.2-unprivileged@sha256:efb96a9425a90d2d5a1a0a474156280df1892dcdf1af3e8515bd2589b1bfd88b
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    volumes:
+      - qdrant_data:/qdrant/storage
+    healthcheck:
+      test:
+        - CMD
+        - /bin/bash
+        - -ec
+        - |
+          exec 3<>/dev/tcp/127.0.0.1/6333
+          printf 'GET /readyz HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3
+          read -r protocol status detail <&3
+          test "$$status" = 200
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  backend:
+    image: nova-docintel-backend:local
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777,size=128m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      NOVA_JWT_SECRET_FILE: /run/secrets/nova_jwt
+      NOVA_METRICS_TOKEN_FILE: /run/secrets/nova_metrics
+      NOVA_QDRANT_URL: http://qdrant:6333
+      NOVA_OLLAMA_URL: "${NOVA_OLLAMA_URL:-http://host.docker.internal:11434}"
+      NOVA_LLM_MODEL: "${NOVA_LLM_MODEL:-qwen2.5:1.5b}"
+      NOVA_API_BOOTSTRAP_CORPUS: "true"
+      NOVA_API_MODEL_DIR: /models/minilm
+      NOVA_API_RERANKER_DIR: /models/reranker
+      NOVA_API_BENCHMARK_DIR: /reports
+      NOVA_API_ALLOWED_ORIGINS: "${NOVA_API_ALLOWED_ORIGINS:-http://127.0.0.1:8080,http://localhost:8080}"
+      NOVA_API_CONCURRENCY: "${NOVA_API_CONCURRENCY:-4}"
+      NOVA_API_RATE_LIMIT: "${NOVA_API_RATE_LIMIT:-60}"
+      NOVA_API_IP_RATE_LIMIT: "${NOVA_API_IP_RATE_LIMIT:-180}"
+      NOVA_API_REQUEST_TIMEOUT: "${NOVA_API_REQUEST_TIMEOUT:-45}"
+      NOVA_API_LLM_TIMEOUT: "${NOVA_API_LLM_TIMEOUT:-15}"
+      OMP_NUM_THREADS: "${NOVA_CPU_THREADS:-2}"
+      MKL_NUM_THREADS: "${NOVA_CPU_THREADS:-2}"
+      OPENBLAS_NUM_THREADS: "${NOVA_CPU_THREADS:-2}"
+    secrets: [nova_jwt, nova_metrics]
+    volumes:
+      - nova_state:/app/data/local
+      - type: bind
+        source: "${NOVA_MODEL_ASSETS_DIR:-./data/local}"
+        target: /models
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${NOVA_BENCHMARKS_DIR:-./data/local/benchmark}"
+        target: /reports
+        read_only: true
+        bind:
+          create_host_path: false
+    restart: unless-stopped
+    stop_grace_period: 120s
+    depends_on:
+      qdrant:
+        condition: service_healthy
+
+  frontend:
+    image: nova-docintel-frontend:local
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    init: true
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777,size=64m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    ports:
+      - "127.0.0.1:${NOVA_WEB_PORT:-8080}:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  prometheus:
+    image: prom/prometheus:v3.5.4@sha256:a75c5a35bc21d7afe69551eefa3cb1e1fb1775fe759408007a66b54ec3de1f29
+    profiles: [monitoring]
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    ports:
+      - "127.0.0.1:${NOVA_PROMETHEUS_PORT:-9090}:9090"
+    volumes:
+      - ./deploy/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    secrets: [nova_metrics]
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  nova_state:
+  qdrant_data:
+  prometheus_data:
+
+secrets:
+  nova_jwt:
+    file: "${NOVA_JWT_FILE:-./.secrets/jwt}"
+  nova_metrics:
+    file: "${NOVA_METRICS_FILE:-./.secrets/metrics}"

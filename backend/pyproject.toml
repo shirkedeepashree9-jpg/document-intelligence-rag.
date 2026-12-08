@@ -1,0 +1,32 @@
+[project]
+name = "nova-docintel"
+version = "0.1.0"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "fastapi==0.135.1",
+    "httpx==0.28.1",
+    "portalocker==3.2.0",
+    "prometheus-client==0.23.1",
+    "pydantic==2.12.5",
+    "pypdf==6.21.4",
+    "PyJWT==2.15.1",
+    "python-multipart==0.0.31",
+    "qdrant-client==1.19.1",
+    "sentence-transformers==5.1.0",
+    "tokenizers==0.21.4",
+    "torch==2.8.0",
+    "transformers==4.55.4",
+    "uvicorn==0.41.0",
+]
+
+[dependency-groups]
+corpus = ["reportlab==4.4.10"]
+dev = [
+    "pytest==9.0.3",
+    { include-group = "corpus" },
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "--strict-config --strict-markers"

@@ -1,0 +1,288 @@
+{
+  "schema_version": 1,
+  "corpus_version": "1.0.0",
+  "company": "Nova Manufacturing",
+  "seed": 241106,
+  "classification": "Synthetic training data",
+  "disclaimer": "Fictional data for demonstration only. Do not use for real equipment or operations.",
+  "maintenance_revisions": [
+    {
+      "version": "1.0",
+      "effective_date": "2024-01-15",
+      "status": "superseded",
+      "record": "Record the simulator observation in the bay worksheet."
+    },
+    {
+      "version": "2.0",
+      "effective_date": "2025-01-15",
+      "status": "current",
+      "record": "Record the simulator observation and acknowledgment in the central simulation ledger."
+    }
+  ],
+  "operating_policies": {
+    "OP-01": "Open a simulated session only after a training release token is present.",
+    "OP-02": "When a simulated fault is unresolved, hold the exercise and record its code in the exercise log.",
+    "QP-01": "Retain the reference coupon ID and reviewer acknowledgment with the simulated quality decision.",
+    "QP-02": "Hold any simulated batch with incomplete evidence in the review queue.",
+    "IR-01": "Record the first observed simulator message and keep the original exercise record with the review."
+  },
+  "document_types": {
+    "equipment_manual": {
+      "code": "MAN",
+      "title": "Equipment Manual",
+      "department": "Engineering",
+      "authorized_roles": [
+        "Simulation Technician",
+        "Training Engineer"
+      ],
+      "policy_ids": [
+        "OP-01",
+        "OP-02"
+      ]
+    },
+    "maintenance": {
+      "code": "MNT",
+      "title": "Maintenance Schedule",
+      "department": "Reliability",
+      "authorized_roles": [
+        "Maintenance Planner",
+        "Simulation Technician"
+      ],
+      "policy_ids": [
+        "OP-02"
+      ]
+    },
+    "quality_policy": {
+      "code": "QPL",
+      "title": "Quality Policy",
+      "department": "Quality",
+      "authorized_roles": [
+        "Quality Reviewer",
+        "Maintenance Planner"
+      ],
+      "policy_ids": [
+        "QP-01",
+        "QP-02"
+      ]
+    },
+    "operating_procedure": {
+      "code": "SOP",
+      "title": "Operating Procedure",
+      "department": "Operations",
+      "authorized_roles": [
+        "Simulation Operator",
+        "Shift Coach"
+      ],
+      "policy_ids": [
+        "OP-01",
+        "OP-02"
+      ]
+    },
+    "incident_report": {
+      "code": "INC",
+      "title": "Incident Report",
+      "department": "Operations Assurance",
+      "authorized_roles": [
+        "Incident Reviewer",
+        "Shift Coach"
+      ],
+      "policy_ids": [
+        "IR-01",
+        "OP-02"
+      ]
+    }
+  },
+  "machines": [
+    {
+      "machine_id": "NVM-101",
+      "name": "Lumen Axial Sorter",
+      "bay": "Aster Bay",
+      "purpose": "Routes simulated ceramic blanks by profile.",
+      "specifications": {
+        "Simulated capacity": "8 profile lanes",
+        "Display resolution": "3 Nova units"
+      },
+      "errors": [
+        {
+          "code": "NVM-101-E01",
+          "message": "Lane identity mismatch",
+          "response": "Record the simulator message and hold the exercise."
+        },
+        {
+          "code": "NVM-101-E02",
+          "message": "Profile latch stale",
+          "response": "Keep the exercise in review and notify the shift coach."
+        }
+      ],
+      "maintenance_intervals": {
+        "1.0": 40,
+        "2.0": 30
+      },
+      "companion_type": "quality_policy"
+    },
+    {
+      "machine_id": "NVM-102",
+      "name": "Kestrel Seal Verifier",
+      "bay": "Brindle Bay",
+      "purpose": "Compares simulated closure signatures against reference coupons.",
+      "specifications": {
+        "Simulated capacity": "2 reference channels",
+        "Display resolution": "4 Nova units"
+      },
+      "errors": [
+        {
+          "code": "NVM-102-E01",
+          "message": "Reference trace absent",
+          "response": "Record the simulator message and hold the exercise."
+        },
+        {
+          "code": "NVM-102-E02",
+          "message": "Signature drift flag",
+          "response": "Keep the exercise in review and notify the shift coach."
+        }
+      ],
+      "maintenance_intervals": {
+        "1.0": 50,
+        "2.0": 35
+      },
+      "companion_type": "operating_procedure"
+    },
+    {
+      "machine_id": "NVM-103",
+      "name": "Morrow Index Carousel",
+      "bay": "Cinder Bay",
+      "purpose": "Indexes fictional inspection carriers between checkpoints.",
+      "specifications": {
+        "Simulated capacity": "12 carrier positions",
+        "Display resolution": "6 Nova units"
+      },
+      "errors": [
+        {
+          "code": "NVM-103-E01",
+          "message": "Carrier marker unreadable",
+          "response": "Record the simulator message and hold the exercise."
+        },
+        {
+          "code": "NVM-103-E02",
+          "message": "Index acknowledgment delayed",
+          "response": "Keep the exercise in review and notify the shift coach."
+        }
+      ],
+      "maintenance_intervals": {
+        "1.0": 60,
+        "2.0": 45
+      },
+      "companion_type": "incident_report",
+      "incident": {
+        "event_date": "2025-03-07",
+        "error_code": "NVM-103-E02",
+        "observation": "The rehearsal paused before the next simulated handoff.",
+        "disposition": "The review team retained the event record and reset the exercise ledger."
+      }
+    },
+    {
+      "machine_id": "NVM-104",
+      "name": "Vesper Ribbon Mapper",
+      "bay": "Dapple Bay",
+      "purpose": "Maps simulated coating bands to a coupon grid.",
+      "specifications": {
+        "Simulated capacity": "5 mapping zones",
+        "Display resolution": "2 Nova units"
+      },
+      "errors": [
+        {
+          "code": "NVM-104-E01",
+          "message": "Grid origin lost",
+          "response": "Record the simulator message and hold the exercise."
+        },
+        {
+          "code": "NVM-104-E02",
+          "message": "Band image incomplete",
+          "response": "Keep the exercise in review and notify the shift coach."
+        }
+      ],
+      "maintenance_intervals": {
+        "1.0": 48,
+        "2.0": 36
+      },
+      "companion_type": "quality_policy"
+    },
+    {
+      "machine_id": "NVM-105",
+      "name": "Sable Gauge Array",
+      "bay": "Ember Bay",
+      "purpose": "Records synthetic thickness scores for sample tiles.",
+      "specifications": {
+        "Simulated capacity": "9 gauge slots",
+        "Display resolution": "7 Nova units"
+      },
+      "errors": [
+        {
+          "code": "NVM-105-E01",
+          "message": "Gauge identity mismatch",
+          "response": "Record the simulator message and hold the exercise."
+        },
+        {
+          "code": "NVM-105-E02",
+          "message": "Score channel stale",
+          "response": "Keep the exercise in review and notify the shift coach."
+        }
+      ],
+      "maintenance_intervals": {
+        "1.0": 72,
+        "2.0": 54
+      },
+      "companion_type": "operating_procedure"
+    },
+    {
+      "machine_id": "NVM-106",
+      "name": "Juniper Transfer Cell",
+      "bay": "Flint Bay",
+      "purpose": "Transfers simulated trays between virtual staging positions.",
+      "specifications": {
+        "Simulated capacity": "4 staging positions",
+        "Display resolution": "5 Nova units"
+      },
+      "errors": [
+        {
+          "code": "NVM-106-E01",
+          "message": "Tray token missing",
+          "response": "Record the simulator message and hold the exercise."
+        },
+        {
+          "code": "NVM-106-E02",
+          "message": "Handoff receipt absent",
+          "response": "Keep the exercise in review and notify the shift coach."
+        }
+      ],
+      "maintenance_intervals": {
+        "1.0": 64,
+        "2.0": 48
+      },
+      "companion_type": "incident_report",
+      "incident": {
+        "event_date": "2025-04-11",
+        "error_code": "NVM-106-E02",
+        "observation": "The rehearsal paused before the next simulated handoff.",
+        "disposition": "The review team retained the event record and reset the exercise ledger."
+      }
+    }
+  ],
+  "intentional_conflicts": [
+    {
+      "machine_id": "NVM-101",
+      "document_type": "quality_policy",
+      "maintenance_interval": 34
+    },
+    {
+      "machine_id": "NVM-104",
+      "document_type": "quality_policy",
+      "maintenance_interval": 42
+    },
+    {
+      "machine_id": "NVM-105",
+      "document_type": "operating_procedure",
+      "maintenance_interval": 60
+    }
+  ]
+}

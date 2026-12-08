@@ -1,0 +1,140 @@
+name: Nova CI and image packaging
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      package:
+        type: boolean
+        description: Create short-lived Docker image archives for manual local delivery
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nova-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495caeef27329b5a995bd00 # v5.6.0
+        with:
+          python-version: "3.11.18"
+      - name: Install locked CPU dependencies
+        run: |
+          python -m pip install --no-deps --index-url https://download.pytorch.org/whl/cpu 'torch==2.8.0+cpu'
+          python -m pip install --only-binary=:all: -r backend/requirements.lock.txt -r backend/requirements-ci.txt
+          python -m pip check
+      - name: Lint and check deployment module formatting
+        run: |
+          ruff check backend scripts
+          ruff format --check backend/nova_docintel/local_ollama.py backend/nova_docintel/api/bootstrap.py backend/nova_docintel/api/telemetry.py scripts/load_test.py backend/tests/test_observability.py
+      - name: Unit and API integration tests with mock inference
+        working-directory: backend
+        env:
+          NOVA_TEST_OLLAMA: "0"
+          HF_HUB_OFFLINE: "1"
+          TRANSFORMERS_OFFLINE: "1"
+        run: |
+          python -m pytest
+          python -m nova_docintel.api openapi --output "$RUNNER_TEMP/nova-openapi.json"
+          diff -u ../docs/openapi.json "$RUNNER_TEMP/nova-openapi.json"
+
+  frontend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24.19.0"
+      - name: Install, type-check and build without a package manager
+        run: |
+          node frontend/scripts/setup.mjs --test-tools
+          node frontend/scripts/build.mjs
+      - name: Browser integration and accessibility tests
+        run: |
+          node --experimental-transform-types --disable-warning=ExperimentalWarning --test frontend/tests/api.test.mjs
+          NOVA_BROWSER="$(command -v google-chrome)" node --test frontend/tests/browser.test.mjs
+
+  security:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install pinned scanners
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 3 https://github.com/google/osv-scanner/releases/download/v2.2.3/osv-scanner_linux_amd64 -o osv-scanner
+          curl -fsSL --retry 3 https://github.com/zricethezav/gitleaks/releases/download/v8.24.2/gitleaks_8.24.2_linux_x64.tar.gz -o gitleaks.tar.gz
+          tar -xzf gitleaks.tar.gz gitleaks
+          chmod +x osv-scanner gitleaks
+      - name: Secret scanning
+        run: |
+          "$RUNNER_TEMP/gitleaks" git --redact --no-banner
+          "$RUNNER_TEMP/gitleaks" dir --redact --no-banner
+      - name: Dependency advisory scanning
+        if: ${{ !cancelled() }}
+        run: |
+          "$RUNNER_TEMP/osv-scanner" scan source --no-resolve --lockfile=requirements.txt:backend/requirements.lock.txt --lockfile=requirements.txt:backend/requirements-ci.txt --lockfile=frontend/package-lock.json
+
+  containers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Validate Compose and build both images
+        run: |
+          docker compose --profile monitoring config --quiet
+          docker compose build backend frontend
+      - name: Check packaged HTTP proxy, liveness and CPU-only dependencies
+        run: |
+          docker network create nova-ci
+          trap 'docker rm -f nova-ci-web nova-ci-api >/dev/null 2>&1 || true; docker network rm nova-ci >/dev/null 2>&1 || true' EXIT
+          docker run --rm --entrypoint python nova-docintel-backend:local -c 'import torch; assert torch.version.cuda is None'
+          docker run -d --name nova-ci-api --network nova-ci --network-alias backend nova-docintel-backend:local
+          docker run -d --name nova-ci-web --network nova-ci nova-docintel-frontend:local
+          for attempt in $(seq 1 30); do
+            if docker exec nova-ci-web wget -O - -q http://127.0.0.1:8080/api/v1/health/live; then exit 0; fi
+            sleep 1
+          done
+          docker logs nova-ci-api
+          docker logs nova-ci-web
+          exit 1
+
+  package:
+    if: github.event_name == 'workflow_dispatch' && inputs.package
+    needs: [python, frontend, security, containers]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Package images without publishing them to a registry
+        run: |
+          docker compose build backend frontend
+          mkdir -p "$RUNNER_TEMP/images"
+          docker save nova-docintel-backend:local nova-docintel-frontend:local | gzip > "$RUNNER_TEMP/images/nova-linux-amd64.tar.gz"
+          cd "$RUNNER_TEMP/images"
+          sha256sum nova-linux-amd64.tar.gz > SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: nova-linux-amd64-${{ github.sha }}
+          path: ${{ runner.temp }}/images
+          retention-days: 3
